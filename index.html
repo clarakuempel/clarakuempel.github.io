@@ -41,10 +41,7 @@
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 3rem 2rem 2.5rem; }
 
-    /* ── Top: lead + work stack on the left, sidebar spans the right ── */
-    .top { display: grid; grid-template-columns: 1fr 360px; column-gap: 2.6rem; row-gap: 0; align-items: start; }
-    .top > .lead { grid-column: 1; grid-row: 1; min-width: 0; }
-    .top > .side { grid-column: 2; grid-row: 1; }
+    /* ── Top: intro, news and work; CV columns follow below ── */
     .lead > .work { min-width: 0; }
 
     /* header row inside the left column */
@@ -92,19 +89,22 @@
     .news .tag { font-family: "IBM Plex Mono", monospace; font-size: 0.56rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); background: var(--on-blue); border-radius: 2px; padding: 0.1rem 0.36rem; margin-right: 0.4rem; }
     .news .when { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
 
-    /* ── Experience (right column, from the top) ── */
-    .side { align-self: start; }
-    .exp { border-left: 2px solid var(--blue); padding: 0.1rem 0 0.1rem 1.3rem; }
-    .exp h2 { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.9rem; }
-    .xitem { padding: 0.45rem 0; border-top: 1px solid var(--line); }
-    .xitem:first-of-type { border-top: none; padding-top: 0; }
-    .xwhen { font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; font-weight: 500; color: var(--ink); opacity: 0.7; }
+    /* ── CV band below the work: experience/education · awards · community ── */
+    .more { margin-top: 1.8rem; border-top: 1px solid var(--line); padding-top: 1.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; align-items: start; }
+    .exp h2 { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.7rem; }
+    .xitem { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); column-gap: 0.9rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+    .xitem > * { grid-column: 2; }
+    .xitem > .xwhen { grid-column: 1; grid-row: 1 / span 3; padding-top: 0.12rem; }
+    .xitem:last-child { border-bottom: 1px solid var(--line); }
+    .xwhen { font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
     .xrole { font-weight: 500; font-size: 0.8rem; line-height: 1.3; }
     .xorg { color: var(--blue); font-size: 0.76rem; line-height: 1.35; }
-    .xorg .adv { color: var(--muted); }
+    .xorg .adv, .xrole .adv { color: var(--muted); }
+    .exp + .exp { margin-top: 1.4rem; }
+    .xnote { font-size: 0.7rem; line-height: 1.35; color: var(--muted); }
 
     /* Community & art card */
-    .community { margin-top: 1.4rem; background: var(--on-blue); border-radius: 22px 22px 22px 6px; padding: 1.4rem 1.4rem 1.5rem; }
+    .community { background: var(--on-blue); border-radius: 22px 22px 22px 6px; padding: 1.4rem 1.4rem 1.5rem; }
     .community h3 { font-family: "IBM Plex Mono", monospace; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; }
     .cgroup { margin-bottom: 1rem; }
     .cgroup:last-child { margin-bottom: 0; }
@@ -116,7 +116,7 @@
     /* ── Selected work (full width, bottom, dense + small) ── */
     .work { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
     .work-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.9rem; }
-    .work-layout { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
+    .work-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2.6rem; align-items: start; }
 
     .work-list { display: flex; flex-direction: column; }
     .work-row { position: relative; display: grid; grid-template-columns: 1.8rem 1fr auto; gap: 0.2rem 0.7rem; align-items: baseline; padding: 0.55rem 0 0.55rem 0.5rem; border-bottom: 1px solid var(--line); cursor: pointer; transition: transform 0.2s, border-color 0.2s; margin-bottom: -1px; }
@@ -129,7 +129,7 @@
     .work-row:hover, .work-row.active { transform: translateX(0.4rem); border-color: var(--blue); }
     .work-row.active .wt { color: var(--blue); }
 
-    .work-preview { margin-top: 1.4rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 312px; }
+    .work-preview { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 312px; }
     .wp { display: none; }
     .wp.show { display: block; }
     .wp .pv { height: 110px; background: var(--tile); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); }
@@ -157,10 +157,9 @@
     :root[data-theme="dark"] .toggle .sun{display:block} :root[data-theme="dark"] .toggle .moon{display:none}
     :root[data-theme="light"] .toggle .sun{display:none} :root[data-theme="light"] .toggle .moon{display:block}
 
+    @media (max-width: 1100px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } .more > .mcol:last-child { grid-column: 1 / -1; } }
     @media (max-width: 900px) {
-      .top { grid-template-columns: 1fr; column-gap: 0; row-gap: 2rem; }
-      .top > .lead, .top > .side, .top > .work { grid-column: 1; grid-row: auto; }
-      .top > .lead { order: 1; } .top > .work { order: 2; } .top > .side { order: 3; }
+      .more { grid-template-columns: 1fr; gap: 2rem; }
       .community { border-radius: 24px; margin-left: 0; }
       .work-layout { grid-template-columns: 1fr; }
       .work-preview { position: static; margin-top: 1.2rem; }
@@ -198,6 +197,7 @@
             <p class="tagline">learning theory · neuroscience-inspired AI<br /><span class="loc">Saarbrücken // Zürich // London</span></p>
             <div class="socials">
               <a href="mailto:ckuempel@ethz.ch" title="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+              <a href="https://scholar.google.com/citations?user=FqD9Zg4AAAAJ" target="_blank" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
               <a href="https://x.com/clarakuempel" target="_blank" title="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.738-8.835L1.254 2.25H8.08l4.259 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a>
               <a href="https://bsky.app/profile/clarakuempel.bsky.social" target="_blank" title="Bluesky"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.204-.659-.299-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a>
               <a href="https://www.linkedin.com/in/clarakuempel" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -252,32 +252,88 @@
             <li><span class="when">June 2026</span><span class="txt">Finished my Master's at ETH Zürich in Computer Science</span></li>
             <li><span class="when">June 2026</span><span class="txt"><span class="tag">spotlight</span>Invited Spotlight talk at the 7th International Conference on the Mathematics of Neuroscience and AI in Rome</span></li>
             <li><span class="when">March 2026</span><span class="txt"><span class="tag">poster</span>Presenting a Poster at <em>Cosyne</em> 2026 in Lisbon</span></li>
-            <li><span class="when">November 2025</span><span class="txt">Visiting the Andrew Saxe's Lab at the Gatsby Unit in London at UCL!</span></li>
+            <li><span class="when">November 2025</span><span class="txt">Visiting Andrew Saxe's lab at the Gatsby Unit in London at UCL!</span></li>
           </ul>
         </div>
 
         <section class="work">
           <h2 class="work-title">Some recent work</h2>
-          <div class="work-list" id="workList">
-            <div class="work-row active" data-id="acl"><span class="wi">·01</span><span class="wt">It's Not What You Say, It's How You Say It: Evaluating LLM Responses to Expressions of Belief</span><span class="wv">ACL 2026</span><span class="wa">Kevin Du*, Clara Kümpel*, Michelle Wastl, Alex Warstadt</span></div>
-            <div class="work-row" data-id="cosyne"><span class="wi">·02</span><span class="wt">Representation Geometry Governs Nonlinear Learning</span><span class="wv">COSYNE 2026</span><span class="wa">Samuel Liebana, Antonio Sclocchi, Clara Kümpel, Jeffrey Erlich, Andrew Saxe</span></div>
-            <div class="work-row" data-id="glaudio"><span class="wi">·03</span><span class="wt">GLAudio Listens to the Sound of the Graph</span><span class="wv">ICML 2024 · workshop</span><span class="wa">Aurelio Sulser*, Johann Wenckstern*, Clara Kümpel*</span></div>
+          <div class="work-layout">
+            <div class="work-list" id="workList">
+              <div class="work-row active" data-id="acl"><span class="wi">·01</span><span class="wt">It's Not What You Say, It's How You Say It: Evaluating LLM Responses to Expressions of Belief</span><span class="wv">ACL 2026</span><span class="wa">Kevin Du*, Clara Kümpel*, Michelle Wastl, Alex Warstadt</span></div>
+              <div class="work-row" data-id="cosyne"><span class="wi">·02</span><span class="wt">Representation Geometry Governs Nonlinear Learning</span><span class="wv">COSYNE 2026</span><span class="wa">Samuel Liebana, Antonio Sclocchi, Clara Kümpel, Jeffrey Erlich, Andrew Saxe</span></div>
+              <div class="work-row" data-id="glaudio"><span class="wi">·03</span><span class="wt">GLAudio Listens to the Sound of the Graph</span><span class="wv">ICML 2024 · workshop</span><span class="wa">Aurelio Sulser*, Johann Wenckstern*, Clara Kümpel*</span></div>
+            </div>
+            <div class="work-preview" id="workPreview">
+              <div class="wp show" data-id="acl">
+                <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 18h44a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H30l-10 9V46h-6a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z"/><path d="M70 34h32a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-4v8l-9-8H70a6 6 0 0 1-6-6" opacity="0.55"/></svg></div>
+                <div class="pbody">
+                  <div class="pt">It's Not What You Say, It's How You Say It: Evaluating LLM Responses to Expressions of Belief</div>
+                  <div class="pmeta">ACL 2026 · main conference</div>
+                  <div class="ps">Evaluating how large language models respond to <em>how</em> a belief is expressed — tone and framing — not just its propositional content.</div>
+                  <div class="pl"><a href="https://aclanthology.org/2026.acl-long.142/" target="_blank">paper ↗</a></div>
+                </div>
+              </div>
+
+              <div class="wp" data-id="cosyne">
+                <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="14" y1="66" x2="14" y2="12"/><line x1="14" y1="66" x2="108" y2="66"/><path d="M16 60 C40 58 50 30 104 20"/><path d="M16 62 C46 60 58 44 104 38" opacity="0.5" stroke-dasharray="4 3"/></svg></div>
+                <div class="pbody">
+                  <div class="pt">Representation Geometry Governs Nonlinear Learning</div>
+                  <div class="pmeta">COSYNE 2026</div>
+                  <div class="ps">Comparing geometric and structural conditions for learning XOR in biological and artificial networks.</div>
+                  <div class="pl"><span class="soon">paper soon</span></div>
+                </div>
+              </div>
+
+              <div class="wp" data-id="glaudio">
+                <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="26" r="5"/><circle cx="60" cy="16" r="5"/><circle cx="54" cy="44" r="5"/><circle cx="28" cy="52" r="5"/><path d="M34 28l22-9M58 21l-3 18M50 46l-18 4M33 48l-4-18"/><path d="M76 40c4-10 8 10 12 0s8 10 12 0 8 10 12 0" opacity="0.6"/></svg></div>
+                <div class="pbody">
+                  <div class="pt">GLAudio Listens to the Sound of the Graph</div>
+                  <div class="pmeta">ICML 2024 · workshop</div>
+                  <div class="ps">Geometry-grounded graph neural networks that propagate information like sound through a graph's structure.</div>
+                  <div class="pl"><a href="https://arxiv.org/abs/2407.14387" target="_blank">paper ↗</a></div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </section>
       </div>
+    </div>
 
-      <aside class="side">
+    <section class="more">
+      <div class="mcol">
         <div class="exp">
           <h2>Experience</h2>
           <div class="xitem"><div class="xwhen">2026 – now</div><div class="xrole">ELLIS PhD Student</div><div class="xorg">CISPA &amp; University of Oxford <span class="adv">· Rebekka Burkholz, Jared Tanner</span></div></div>
           <div class="xitem"><div class="xwhen">2025 / 2026</div><div class="xrole">Predoctoral Researcher</div><div class="xorg">Gatsby Unit, UCL <span class="adv">· Andrew Saxe</span></div></div>
-          <div class="xitem"><div class="xwhen">2025 – now</div><div class="xrole">Research Assistant</div><div class="xorg">Energy Policy Group, ETH Zürich</div></div>
+          <div class="xitem"><div class="xwhen">2025 – 2026</div><div class="xrole">Research Assistant</div><div class="xorg">Energy Policy Group, ETH Zürich</div></div>
           <div class="xitem"><div class="xwhen">2024</div><div class="xrole">Visiting Researcher</div><div class="xorg">Mila, Montréal <span class="adv">· Blake Richards</span></div></div>
           <div class="xitem"><div class="xwhen">2022</div><div class="xrole">Research Intern</div><div class="xorg">IBM Thomas J. Watson Research Center</div></div>
           <div class="xitem"><div class="xwhen">2021</div><div class="xrole">Research Intern</div><div class="xorg">MIT-IBM Watson AI Lab</div></div>
-          <div class="xitem"><div class="xwhen">2019 – 2022</div><div class="xrole">IBM Corporate Student</div><div class="xorg">BSc Computer Science with IBM, Stuttgart</div></div>
+          <div class="xitem"><div class="xwhen">2019 – 2022</div><div class="xrole">IBM Corporate Student</div></div>
         </div>
 
+        <div class="exp">
+          <h2>Education</h2>
+          <div class="xitem"><div class="xwhen">2023 – 2026</div><div class="xrole">MSc Computer Science, Machine Intelligence</div><div class="xorg">ETH Zürich</div></div>
+          <div class="xitem"><div class="xwhen">2022 – 2023</div><div class="xrole">Preparatory Mathematics &amp; CS studies</div><div class="xorg">ETH Zürich</div></div>
+          <div class="xitem"><div class="xwhen">2019 – 2022</div><div class="xrole">BSc Computer Science <span class="adv">(corporate programme with IBM)</span></div><div class="xorg">DHBW Stuttgart</div><div class="xnote">Best Bachelor's Thesis Award, German Informatics Society</div></div>
+        </div>
+      </div>
+      <div class="mcol">
+        <div class="exp">
+          <h2>Awards &amp; scholarships</h2>
+          <div class="xitem"><div class="xwhen">2021 – 2026</div><div class="xrole">Fellowship, German Academic Scholarship Foundation (Studienstiftung)</div></div>
+          <div class="xitem"><div class="xwhen">2023 – 2025</div><div class="xrole">DAAD Scholarship for graduate studies at ETH Zürich</div></div>
+          <div class="xitem"><div class="xwhen">2025</div><div class="xrole">Long-term visitor, Thematic Program on the Mathematics of Neuroscience</div><div class="xorg">Fields Institute, Toronto</div></div>
+          <div class="xitem"><div class="xwhen">2025</div><div class="xrole">Travel grant, School on Analytical Connectionism</div><div class="xorg">UCL / Gatsby</div></div>
+          <div class="xitem"><div class="xwhen">2024</div><div class="xrole">Invited young researcher, Heidelberg Laureate Forum <span class="adv">(alumni 2025, 2026)</span></div></div>
+          <div class="xitem"><div class="xwhen">2023</div><div class="xrole">Best Bachelor's Thesis Award</div><div class="xorg">German Informatics Society</div></div>
+          <div class="xitem"><div class="xwhen">2023 – 2024</div><div class="xrole">IDEA League Leadership Program, ETH representative</div></div>
+        </div>
+      </div>
+      <div class="mcol">
         <div class="community">
           <h3>Community &amp; art</h3>
           <div class="cgroup">
@@ -293,41 +349,8 @@
             <p>I've organised workshops on art &amp; science communication (@HLF) and the Free Energy Principle (for the Studienstiftung, the German Academic Scholarship Foundation), and have reviewed for CogSci 2026.</p>
           </div>
         </div>
-        <div class="work-preview" id="workPreview">
-          <div class="wp show" data-id="acl">
-            <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 18h44a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H30l-10 9V46h-6a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z"/><path d="M70 34h32a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-4v8l-9-8H70a6 6 0 0 1-6-6" opacity="0.55"/></svg></div>
-            <div class="pbody">
-              <div class="pt">It's Not What You Say, It's How You Say It: Evaluating LLM Responses to Expressions of Belief</div>
-              <div class="pmeta">ACL 2026 · main conference</div>
-              <div class="ps">Evaluating how large language models respond to <em>how</em> a belief is expressed — tone and framing — not just its propositional content.</div>
-              <div class="pl"><a href="https://aclanthology.org/2026.acl-long.142/" target="_blank">paper ↗</a></div>
-            </div>
-          </div>
-
-          <div class="wp" data-id="cosyne">
-            <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="14" y1="66" x2="14" y2="12"/><line x1="14" y1="66" x2="108" y2="66"/><path d="M16 60 C40 58 50 30 104 20"/><path d="M16 62 C46 60 58 44 104 38" opacity="0.5" stroke-dasharray="4 3"/></svg></div>
-            <div class="pbody">
-              <div class="pt">Representation Geometry Governs Nonlinear Learning</div>
-              <div class="pmeta">COSYNE 2026</div>
-              <div class="ps">Comparing geometric and structural conditions for learning XOR in biological and artificial networks.</div>
-              <div class="pl"><span class="soon">paper soon</span></div>
-            </div>
-          </div>
-
-          <div class="wp" data-id="glaudio">
-            <div class="pv"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="26" r="5"/><circle cx="60" cy="16" r="5"/><circle cx="54" cy="44" r="5"/><circle cx="28" cy="52" r="5"/><path d="M34 28l22-9M58 21l-3 18M50 46l-18 4M33 48l-4-18"/><path d="M76 40c4-10 8 10 12 0s8 10 12 0 8 10 12 0" opacity="0.6"/></svg></div>
-            <div class="pbody">
-              <div class="pt">GLAudio Listens to the Sound of the Graph</div>
-              <div class="pmeta">ICML 2024 · workshop</div>
-              <div class="ps">Geometry-grounded graph neural networks that propagate information like sound through a graph's structure.</div>
-              <div class="pl"><a href="https://arxiv.org/abs/2407.14387" target="_blank">paper ↗</a></div>
-            </div>
-          </div>
-
-        </div>
-      </aside>
-    </div>
-
+      </div>
+    </section>
   </div>
 
   <script>
